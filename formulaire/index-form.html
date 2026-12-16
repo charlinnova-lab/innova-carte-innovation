@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cartographie des filières des Hauts-de-France – innov'a</title>
+  <title>Cartographie des filières d'Amiens Métropole – innov'a</title>
   <style>
     :root {
       --navy: #2b3a82;
@@ -355,7 +355,7 @@
       </div>
       <div class="map-banner-actions">
         <button type="button" class="btn-ghost" id="toggle-preview-btn">Aperçu de la cartographie existante</button>
-        <a class="btn-ghost" href="https://charlinnova-lab.github.io/innova-carte-innovation/" target="_blank" rel="noopener noreferrer">Ouvrir la carte</a>
+        <a class="btn-ghost" href="https://charlinnova-lab.github.io/innova-carte-innovation/" target="_blank" rel="noopener noreferrer">Ouvrir en plein écran</a>
       </div>
     </div>
 
@@ -614,7 +614,7 @@
         return String(el.value || "").trim().length > 0;
       }).length;
 
-      let totalSteps = inputs.length + 3;
+      const totalSteps = inputs.length + 3;
       if (getCheckedValues("filieres").length > 0) completed += 1;
       if (getCheckedValues("subthema").length > 0) completed += 1;
       if (getCheckedValues("trl").length > 0) completed += 1;
@@ -736,17 +736,20 @@
           fileToPayload(secondImgInput)
         ]);
 
+        const sousThematiquesAutre = document.getElementById("Sous-thématiques-autre").value.trim() || null;
+
         const payload = {
+          action: "create",
           table: TABLE,
           mode: MODE,
           fields: {
             "Nom": nom,
-            "Taille": taille,
+            "Taille": taille ? [taille] : null,
             "Adresse": adresse,
             "Filières": filieres,
             "Autre": document.getElementById("Autre").value.trim() || null,
             "Subthema": subthema,
-            "Sous-thématiques ": document.getElementById("Sous-thématiques-autre").value.trim() || null,
+            "Sous-thématiques ": sousThematiquesAutre,
             "TRL_scale": trl,
             "Accroche": accroche,
             "Résumé long": resume,
@@ -766,21 +769,28 @@
           body: JSON.stringify(payload)
         });
 
+        const result = await res.json().catch(() => ({}));
+
         if (!res.ok) {
-          throw new Error("Erreur Worker / Airtable");
+          throw new Error(result.details || result.error || `Erreur HTTP ${res.status}`);
         }
 
-        feedback.style.color = "#15803d";
-        feedback.textContent = "Merci ! Votre fiche a bien été transmise à innov'a.";
-        form.reset();
-        onFiliereChange();
-        updateProgress();
-        document.getElementById("count-Accroche").textContent = "0 / 100";
-        document.getElementById("count-Resume").textContent = "0 / 580";
-        document.getElementById("count-Faits").textContent = "0 / 90";
+        if (result.uploadErrors && result.uploadErrors.length > 0) {
+          feedback.style.color = "#b45309";
+          feedback.textContent = `Fiche créée, mais attention sur les images : ${result.uploadErrors.join(" | ")}`;
+        } else {
+          feedback.style.color = "#15803d";
+          feedback.textContent = "Merci ! Votre fiche a bien été transmise à innov'a.";
+          form.reset();
+          onFiliereChange();
+          updateProgress();
+          document.getElementById("count-Accroche").textContent = "0 / 100";
+          document.getElementById("count-Resume").textContent = "0 / 580";
+          document.getElementById("count-Faits").textContent = "0 / 90";
+        }
       } catch (err) {
         feedback.style.color = "#dc2626";
-        feedback.textContent = "Une erreur est survenue lors de l'envoi. Vérifiez votre connexion ou les fichiers joints.";
+        feedback.textContent = `Erreur lors de l'envoi : ${err.message}`;
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = "Envoyer";
