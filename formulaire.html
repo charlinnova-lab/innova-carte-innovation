@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulaire – Cartographie innovation</title>
+  <style>
+    :root {
+      --navy: #2b3a82;
+      --yellow: #ffc700;
+      --bg-card: #f8fafc;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    .form-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 24px;
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      font-size: 1.35rem;
+      color: var(--navy);
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    label.field-title,
+    span.field-title {
+      display: block;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+      font-size: 0.98rem;
+    }
+
+    .req::after {
+      content: " *";
+      color: #dc2626;
+    }
+
+    .help {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .checks {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.94rem;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--navy);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    #extra-autre-wrap {
+      display: none;
+      margin-top: 10px;
+    }
+
+    .submit-btn {
+      background: var(--yellow);
+      color: var(--navy);
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #feedback {
+      margin-top: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <form class="form-wrap" id="carto-form" novalidate>
+    <h1>Référencement sur la cartographie</h1>
+
+    <!-- Champs principaux alignés avec la table Airtable -->
+    <div class="field">
+      <label class="field-title req" for="Nom">Nom de la structure / projet</label>
+      <input type="text" id="Nom" name="Nom" required />
+    </div>
+
+    <div class="field">
+      <label class="field-title" for="Adresse">Adresse</label>
+      <input type="text" id="Adresse" name="Adresse" placeholder="Ex. 93 rue du Hocquet, 80000 Amiens" />
+    </div>
+
+    <div class="field">
+      <label class="field-title" for="Taille">Catégorie / Taille de structure</label>
+      <select id="Taille" name="Taille">
+        <option value="">-- Sélectionner --</option>
+        <option value="Start-up">Start-up</option>
+        <option value="TPE ou PME">TPE ou PME</option>
+        <option value="Grande Entreprise">Grande Entreprise</option>
+        <option value="Laboratoire ou activité de recherche">Laboratoire ou activité de recherche</option>
+        <option value="Plateforme technologique ou centre technique">Plateforme technologique ou centre technique</option>
+        <option value="Etablissement de formation">Etablissement de formation</option>
+        <option value="Etablissement médical">Etablissement médical</option>
+        <option value="Association">Association</option>
+        <option value="Structure d'accompagnement à l'innovation">Structure d'accompagnement à l'innovation</option>
+        <option value="Projet collaboratif">Projet collaboratif</option>
+        <option value="Autre">Autre</option>
+      </select>
+    </div>
+
+    <!-- Filières -->
+    <div class="field">
+      <span class="field-title req">Filières ou domaines d'application</span>
+      <div class="checks" id="filieres-list"></div>
+      <div id="extra-autre-wrap">
+        <label class="field-title" for="Autre">Précisez (champ « Autre »)</label>
+        <input type="text" id="Autre" name="Autre" placeholder="Ex. Banque, Silver économie, Cybersécurité..." />
+      </div>
+    </div>
+
+    <!-- Sous-thématiques dynamiques (communes toujours visibles + Santé / Energie selon sélection) -->
+    <div class="field">
+      <span class="field-title">Sous-thématiques</span>
+      <span class="help">Les catégories communes restent affichées ; celles liées à Santé ou Energie s'ajoutent selon vos choix.</span>
+      <div class="checks" id="subthema-list"></div>
+    </div>
+
+    <div class="field">
+      <label class="field-title" for="Sous-thématiques-libre">Autres mots-clés / sous-thématiques libres</label>
+      <span class="help">Optionnel : mots-clés complémentaires si besoin.</span>
+      <input type="text" id="Sous-thématiques-libre" name="Sous-thématiques " />
+    </div>
+
+    <div class="field">
+      <label class="field-title" for="TRL_scale">Niveau de maturité (TRL)</label>
+      <select id="TRL_scale" name="TRL_scale">
+        <option value="Non applicable">Non applicable</option>
+        <option value="TRL 1 : Principes de base observés">TRL 1 : Principes de base observés</option>
+        <option value="TRL 2 : Concepts ou applications de la technologie formulés">TRL 2 : Concepts ou applications de la technologie formulés</option>
+        <option value="TRL 3 : Validation du concept (PoC)">TRL 3 : Validation du concept (PoC)</option>
+        <option value="TRL 4 : Validation en laboratoire">TRL 4 : Validation en laboratoire</option>
+        <option value="TRL 5 : Prototype validé en environnement contrôlé">TRL 5 : Prototype validé en environnement contrôlé</option>
+        <option value="TRL 6 : Prototype en environnement simulé ou représentatif">TRL 6 : Prototype en environnement simulé ou représentatif</option>
+        <option value="TRL 7 : Démonstration d’un prototype du système dans un environnement opérationnel">TRL 7 : Démonstration d’un prototype du système dans un environnement opérationnel</option>
+        <option value="TRL 8 : Système complet qualifié (normes, sécurité, qualité...)">TRL 8 : Système complet qualifié (normes, sécurité, qualité...)</option>
+        <option value="TRL 9 : Système commercialisé">TRL 9 : Système commercialisé</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="field-title" for="Accroche">Accroche</label>
+      <input type="text" id="Accroche" name="Accroche" maxlength="240" />
+    </div>
+
+    <div class="field">
+      <label class="field-title" for="Résumé long">Résumé long</label>
+      <textarea id="Résumé long" name="Résumé long"></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-title" for="Website">Site web</label>
+      <input type="url" id="Website" name="Website" placeholder="https://..." />
+    </div>
+
+    <div class="field">
+      <label class="field-title" for="Contact">Contact (email)</label>
+      <input type="email" id="Contact" name="Contact" />
+    </div>
+
+    <button type="submit" class="submit-btn" id="submit-btn">Envoyer</button>
+    <div id="feedback" role="status"></div>
+  </form>
+
