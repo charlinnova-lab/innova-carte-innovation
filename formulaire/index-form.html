@@ -30,7 +30,7 @@
     }
 
     .form-wrap {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       background: var(--bg-card);
       border: 1px solid #e2e8f0;
@@ -41,7 +41,7 @@
     }
 
     .form-header {
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       padding-bottom: 20px;
       border-bottom: 1px solid #e2e8f0;
     }
@@ -62,6 +62,68 @@
       margin-bottom: 0;
       font-size: 0.9rem;
       color: var(--muted);
+    }
+
+    /* Encart / aperçu cartographie */
+    .map-box {
+      margin-bottom: 26px;
+      padding: 14px 16px;
+      background: var(--bg-subtle);
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--navy);
+      border-radius: 8px;
+    }
+
+    .map-box-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .map-box-title {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.95rem;
+    }
+
+    .map-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1px solid var(--navy);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-secondary:hover {
+      background: #eef2ff;
+    }
+
+    .map-embed-wrap {
+      display: none;
+      margin-top: 12px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+    }
+
+    .map-embed-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 360px;
+      border: 0;
     }
 
     .field {
@@ -165,6 +227,46 @@
       flex-shrink: 0;
     }
 
+    /* Pastilles colorées inspirées de la base */
+    .pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .pill-sante {
+      background: #e0f2fe;
+      color: #0369a1;
+      border-color: #bae6fd;
+    }
+
+    .pill-energie {
+      background: #dcfce7;
+      color: #15803d;
+      border-color: #bbf7d0;
+    }
+
+    .pill-jaune {
+      background: #fef9c3;
+      color: #854d0e;
+      border-color: #fef08a;
+    }
+
+    .pill-orange {
+      background: #ffedd5;
+      color: #9a3412;
+      border-color: #fed7aa;
+    }
+
+    .pill-neutre {
+      background: #f1f5f9;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+
     .file-drop {
       display: block;
       padding: 16px;
@@ -187,9 +289,14 @@
       font-size: 0.88rem;
     }
 
-    #extra-autre-wrap {
+    #extra-autre-wrap,
+    #extra-subthema-autre-wrap {
       display: none;
-      margin-top: 10px;
+      margin-top: 12px;
+      padding: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
     }
 
     .submit-btn {
@@ -222,7 +329,7 @@
 <body>
   <form class="form-wrap" id="carto-form" novalidate>
     <div class="form-header">
-      <h1>Cartographie des filières d'Amiens Métropole</h1>
+      <h1>Cartographie des filières des Hauts-de-France</h1>
       <div class="intro">
         <p>innov'a souhaite créer une cartographie dynamique de l'ensemble des expertises du territoire depuis les laboratoires jusqu'aux entreprises.</p>
         <p>Cet outil interactif vise à promouvoir et favoriser les mises en relation qualifiées.</p>
@@ -231,377 +338,16 @@
       </div>
     </div>
 
-    <!-- 1. Nom -->
-    <div class="field">
-      <label class="field-title req" for="Nom">Nom de la structure ou projet d'innovation</label>
-      <input type="text" id="Nom" name="Nom" required />
-    </div>
-
-    <!-- 2. Taille -->
-    <div class="field">
-      <label class="field-title req" for="Taille">Taille</label>
-      <select id="Taille" name="Taille" required>
-        <option value="">-- Sélectionner --</option>
-        <option value="Etablissement de formation">Etablissement de formation</option>
-        <option value="Laboratoire ou activité de recherche">Laboratoire ou activité de recherche</option>
-        <option value="Plateforme technologique ou centre technique">Plateforme technologique ou centre technique</option>
-        <option value="Structure d'accompagnement à l'innovation">Structure d'accompagnement à l'innovation</option>
-        <option value="Start-up">Start-up</option>
-        <option value="TPE ou PME">TPE ou PME</option>
-        <option value="Grande Entreprise">Grande Entreprise</option>
-        <option value="Projet collaboratif">Projet collaboratif</option>
-        <option value="Etablissement médical">Etablissement médical</option>
-        <option value="Association">Association</option>
-        <option value="Autre">Autre</option>
-      </select>
-    </div>
-
-    <!-- 3. Adresse -->
-    <div class="field">
-      <label class="field-title req" for="Adresse">Adresse postale de votre structure</label>
-      <input type="text" id="Adresse" name="Adresse" placeholder="Ex. 93 rue du Hocquet, 80000 Amiens" required />
-    </div>
-
-    <!-- 4. Filières -->
-    <div class="field">
-      <span class="field-title req">Filières ou domaines d'application</span>
-      <div class="checks" id="filieres-list"></div>
-      <div id="extra-autre-wrap">
-        <label class="field-title" for="Autre">Précisez (champ « Autre »)</label>
-        <input type="text" id="Autre" name="Autre" placeholder="Ex. Banque, Silver économie, Cybersécurité..." />
+    <!-- Aperçu cartographie (repliable pour garder le formulaire léger) -->
+    <div class="map-box">
+      <div class="map-box-top">
+        <span class="map-box-title">Aperçu de la cartographie existante</span>
+        <div class="map-actions">
+          <button type="button" class="btn-secondary" id="toggle-map-btn">Afficher / masquer l'aperçu</button>
+          <a class="btn-secondary" href="https://charlinnova-lab.github.io/innova-carte-innovation/" target="_blank" rel="noopener noreferrer">Ouvrir la carte</a>
+        </div>
       </div>
-    </div>
-
-    <!-- 5. Sous-thématiques conditionnelles -->
-    <div class="field">
-      <span class="field-title req">Sous-thématiques</span>
-      <span class="help">Les sous-thématiques communes restent affichées ; celles liées à Santé ou Energie apparaissent selon vos choix.</span>
-      <div class="checks" id="subthema-list"></div>
-    </div>
-
-    <!-- 6. Niveau TRL (plusieurs choix possibles) -->
-    <div class="field">
-      <span class="field-title req">Niveau TRL</span>
-      <span class="help">
-        Plusieurs choix possibles.<br />
-        Pour plus d'informations, vous pouvez vous référer à :
-        <a href="https://skoaz.com/articles/echelle-trl-financement-innovation-rd/" target="_blank" rel="noopener noreferrer">https://skoaz.com/articles/echelle-trl-financement-innovation-rd/</a>
-      </span>
-      <div class="checks" id="trl-list"></div>
-    </div>
-
-    <!-- 7. Résumé en 1 ligne -->
-    <div class="field">
-      <label class="field-title req" for="Accroche">Résumé en 1 ligne (une phrase d'accroche)</label>
-      <span class="help">Limité à 100 caractères, espaces compris</span>
-      <input type="text" id="Accroche" name="Accroche" maxlength="100" required />
-      <span class="char-count" id="count-Accroche">0 / 100</span>
-    </div>
-
-    <!-- 8. Descriptif détaillé -->
-    <div class="field">
-      <label class="field-title req" for="Résumé long">Descriptif détaillé de votre activité (en lien avec le territoire amiénois)</label>
-      <span class="help">Limité à 580 caractères, espaces compris</span>
-      <textarea id="Résumé long" name="Résumé long" maxlength="580" required></textarea>
-      <span class="char-count" id="count-Resume">0 / 580</span>
-    </div>
-
-    <!-- 9. Faits marquants -->
-    <div class="field">
-      <label class="field-title req" for="Faits">Faits marquants à mettre en avant, en lien avec votre thématique (%, prévalence, nombre...)</label>
-      <span class="help">Limité à 90 caractères, espaces compris</span>
-      <input type="text" id="Faits" name="Faits" maxlength="90" required />
-      <span class="char-count" id="count-Faits">0 / 90</span>
-    </div>
-
-    <!-- 10. Éléments complémentaires -->
-    <div class="field">
-      <label class="field-title req" for="Elements_add">Éléments complémentaires : ensemble de compétences, savoir-faire, succès que vous souhaitez valoriser</label>
-      <span class="help">Pourra faire l'objet d'un bouton interactif pour afficher des informations complémentaires : liste de services, équipements, partenariats, ...</span>
-      <textarea id="Elements_add" name="Elements_add" required></textarea>
-    </div>
-
-    <!-- 11. Site web -->
-    <div class="field">
-      <label class="field-title req" for="Website">Votre site web ou page à référencer sur la fiche</label>
-      <span class="help">Site web en propre, fiche Plug in Labs, ...</span>
-      <input type="url" id="Website" name="Website" placeholder="https://..." required />
-    </div>
-
-    <!-- 12. Contact -->
-    <div class="field">
-      <label class="field-title req" for="Contact">Contacts à indiquer (adresse mail)</label>
-      <span class="help">Cette adresse ne sera pas diffusée dans la version publique de la cartographie. Elle sera utilisée uniquement par innov'a afin de faciliter des mises en relation qualifiées avec des partenaires potentiels.</span>
-      <input type="email" id="Contact" name="Contact" required />
-    </div>
-
-    <!-- 13. Logo -->
-    <div class="field">
-      <label class="field-title req" for="Logo">Votre logo et/ou labels à afficher</label>
-      <span class="help">En format *.png</span>
-      <div class="file-drop">
-        Déposer le fichier ici ou cliquer pour le parcourir
-        <input type="file" id="Logo" name="Logo" accept=".png,image/png" required />
-      </div>
-    </div>
-
-    <!-- 14. Illustration principale -->
-    <div class="field">
-      <label class="field-title req" for="Main_illustration">Votre illustration principale (mode portrait)</label>
-      <div class="help">
-        <ul>
-          <li>Format : Vertical / Portrait étroit, idéalement 240x630 px.</li>
-          <li>⚠️ Conseil : Cette photo apparaît dans une bande verticale à gauche de votre fiche. N'utilisez pas d'affiche avec du texte ou des logos, ils seront probablement coupés sur les côtés. Privilégiez une photo d'ambiance (locaux, équipes, produits) avec le sujet bien centré.</li>
-        </ul>
-      </div>
-      <div class="file-drop">
-        Déposer le fichier ici ou cliquer pour le parcourir
-        <input type="file" id="Main_illustration" name="Main illustration" accept="image/*" required />
-      </div>
-    </div>
-
-    <!-- 15. Illustration secondaire -->
-    <div class="field">
-      <label class="field-title" for="Second_illustration">Votre illustration secondaire (mode paysage)</label>
-      <div class="help">
-        <ul>
-          <li>Format : Panoramique / Paysage très large, idéalement 700x190 px.</li>
-          <li>⚠️ Conseil : Privilégiez une image horizontale large (slogan, bannière, visuel d'équipe large).</li>
-        </ul>
-      </div>
-      <div class="file-drop">
-        Déposer le fichier ici ou cliquer pour le parcourir
-        <input type="file" id="Second_illustration" name="Second illustration" accept="image/*" />
-      </div>
-    </div>
-
-    <button type="submit" class="submit-btn" id="submit-btn">Envoyer</button>
-    <div id="feedback" role="status"></div>
-  </form>
-
-  <script>
-    const WORKER_URL = "https://flat-forest-26c8.charlottepiau-innova.workers.dev/";
-    const TABLE = "Cartographie";
-    const MODE = "public";
-
-    const FILIERES = [
-      "Santé",
-      "Energie",
-      "Agroalimentaire",
-      "Industries Culturelles et Créatives",
-      "Sciences de l'ingénieur",
-      "Sciences Humaines et Sociales",
-      "Autre"
-    ];
-
-    // Toujours visibles
-    const SOUS_THEMES_COMMUNS = [
-      "Prévention",
-      "Nutrition",
-      "Environnement",
-      "Enjeux sociétaux",
-      "Autre"
-    ];
-
-    // Affichées si "Santé" est cochée
-    const SOUS_THEMES_SANTE = [
-      "Biologie Humaine",
-      "OneHealth",
-      "MedTech (robotique, DM, imagerie, ...)",
-      "Santé Numérique (e-Santé, IoT, capteurs, )",
-      "Biotech",
-      "Drug Discovery"
-    ];
-
-    // Affichées si "Energie" est cochée
-    const SOUS_THEMES_ENERGIE = [
-      "Réseaux et distribution d'énergie",
-      "Énergies renouvelables et technologies associées",
-      "Stockage d'énergie",
-      "Conversion de l'énergie",
-      "Efficacité énergétique et décarbonation",
-      "Numérique et pilotage énergétique",
-      "Environnement et valorisation énergétique"
-    ];
-
-    const TRL_OPTIONS = [
-      "TRL 1 : Principes de base observés",
-      "TRL 2 : Concepts ou applications de la technologie formulés",
-      "TRL 3 : Validation du concept (PoC)",
-      "TRL 4 : Validation en laboratoire",
-      "TRL 5 : Prototype validé en environnement contrôlé",
-      "TRL 6 : Prototype en environnement simulé ou représentatif",
-      "TRL 7 : Démonstration d’un prototype du système dans un environnement opérationnel",
-      "TRL 8 : Système complet qualifié (normes, sécurité, qualité...)",
-      "TRL 9 : Système commercialisé",
-      "Non applicable"
-    ];
-
-    const filieresList = document.getElementById("filieres-list");
-    const subthemaList = document.getElementById("subthema-list");
-    const trlList = document.getElementById("trl-list");
-    const extraAutreWrap = document.getElementById("extra-autre-wrap");
-    const form = document.getElementById("carto-form");
-    const submitBtn = document.getElementById("submit-btn");
-    const feedback = document.getElementById("feedback");
-
-    function renderCheckboxList(container, items, name, onChangeFn = null, preserved = new Set()) {
-      container.innerHTML = "";
-      items.forEach((item, i) => {
-        const id = `${name}_${i}`;
-        const label = document.createElement("label");
-        label.className = "check-item";
-        label.htmlFor = id;
-
-        const cb = document.createElement("input");
-        cb.type = "checkbox";
-        cb.id = id;
-        cb.name = name;
-        cb.value = item;
-        if (preserved.has(item)) cb.checked = true;
-        if (onChangeFn) cb.addEventListener("change", onChangeFn);
-
-        const txt = document.createElement("span");
-        txt.textContent = item;
-
-        label.append(cb, txt);
-        container.appendChild(label);
-      });
-    }
-
-    function getCheckedValues(name) {
-      return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map((el) => el.value);
-    }
-
-    function computeVisibleSubthemes(selectedFilieres) {
-      const items = [...SOUS_THEMES_COMMUNS];
-      if (selectedFilieres.includes("Santé")) items.push(...SOUS_THEMES_SANTE);
-      if (selectedFilieres.includes("Energie")) items.push(...SOUS_THEMES_ENERGIE);
-      return Array.from(new Set(items));
-    }
-
-    function onFiliereChange() {
-      const selectedFilieres = getCheckedValues("filieres");
-      const currentSubthema = new Set(getCheckedValues("subthema"));
-      renderCheckboxList(subthemaList, computeVisibleSubthemes(selectedFilieres), "subthema", null, currentSubthema);
-      extraAutreWrap.style.display = selectedFilieres.includes("Autre") ? "block" : "none";
-    }
-
-    function bindCharCounter(inputId, counterId, max) {
-      const el = document.getElementById(inputId);
-      const counter = document.getElementById(counterId);
-      el.addEventListener("input", () => {
-        counter.textContent = `${el.value.length} / ${max}`;
-      });
-    }
-
-    function fileToPayload(fileInput) {
-      return new Promise((resolve, reject) => {
-        const file = fileInput.files && fileInput.files[0];
-        if (!file) return resolve(null);
-        const reader = new FileReader();
-        reader.onload = () => {
-          const base64 = String(reader.result).split(",")[1] || "";
-          resolve({ filename: file.name, type: file.type, base64 });
-        };
-        reader.onerror = () => reject(new Error("Erreur de lecture du fichier"));
-        reader.readAsDataURL(file);
-      });
-    }
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      feedback.textContent = "";
-
-      const nom = document.getElementById("Nom").value.trim();
-      const taille = document.getElementById("Taille").value;
-      const adresse = document.getElementById("Adresse").value.trim();
-      const filieres = getCheckedValues("filieres");
-      const subthema = getCheckedValues("subthema");
-      const trl = getCheckedValues("trl");
-      const accroche = document.getElementById("Accroche").value.trim();
-      const resume = document.getElementById("Résumé long").value.trim();
-      const faits = document.getElementById("Faits").value.trim();
-      const elementsAdd = document.getElementById("Elements_add").value.trim();
-      const website = document.getElementById("Website").value.trim();
-      const contact = document.getElementById("Contact").value.trim();
-      const logoInput = document.getElementById("Logo");
-      const mainImgInput = document.getElementById("Main_illustration");
-      const secondImgInput = document.getElementById("Second_illustration");
-
-      if (!nom || !taille || !adresse || filieres.length === 0 || subthema.length === 0 || trl.length === 0 ||
-          !accroche || !resume || !faits || !elementsAdd || !website || !contact ||
-          !logoInput.files.length || !mainImgInput.files.length) {
-        feedback.style.color = "#dc2626";
-        feedback.textContent = "Merci de remplir tous les champs obligatoires marqués d'un astérisque (*).";
-        return;
-      }
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Envoi en cours...";
-
-      try {
-        const [logoData, mainIllustrationData, secondIllustrationData] = await Promise.all([
-          fileToPayload(logoInput),
-          fileToPayload(mainImgInput),
-          fileToPayload(secondImgInput)
-        ]);
-
-        const payload = {
-          table: TABLE,
-          mode: MODE,
-          fields: {
-            "Nom": nom,
-            "Taille": taille,
-            "Adresse": adresse,
-            "Filières": filieres,
-            "Autre": document.getElementById("Autre").value.trim() || null,
-            "Subthema": subthema,
-            "TRL_scale": trl,
-            "Accroche": accroche,
-            "Résumé long": resume,
-            "Faits": faits,
-            "Elements_add": elementsAdd,
-            "Website": website,
-            "Contact": contact,
-            "Logo": logoData,
-            "Main illustration": mainIllustrationData,
-            "Second illustration": secondIllustrationData
-          }
-        };
-
-        const res = await fetch(WORKER_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-
-        if (!res.ok) {
-          throw new Error("Erreur Worker / Airtable");
-        }
-
-        feedback.style.color = "#15803d";
-        feedback.textContent = "Merci ! Votre fiche a bien été transmise à innov'a.";
-        form.reset();
-        onFiliereChange();
-        document.getElementById("count-Accroche").textContent = "0 / 100";
-        document.getElementById("count-Resume").textContent = "0 / 580";
-        document.getElementById("count-Faits").textContent = "0 / 90";
-      } catch (err) {
-        feedback.style.color = "#dc2626";
-        feedback.textContent = "Une erreur est survenue lors de l'envoi. Vérifiez votre connexion ou les fichiers joints.";
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Envoyer";
-      }
-    });
-
-    renderCheckboxList(filieresList, FILIERES, "filieres", onFiliereChange);
-    renderCheckboxList(subthemaList, SOUS_THEMES_COMMUNS, "subthema");
-    renderCheckboxList(trlList, TRL_OPTIONS, "trl");
-    bindCharCounter("Accroche", "count-Accroche", 100);
-    bindCharCounter("Résumé long", "count-Resume", 580);
-    bindCharCounter("Faits", "count-Faits", 90);
-  </script>
-</body>
-</html>
+      <div class="map-embed-wrap" id="map-embed-wrap">
+        <iframe
+          id="map-iframe"
+          data-src="
