@@ -634,9 +634,19 @@ for group_id, (coords, groupe) in enumerate(acteurs_par_gps.items()):
         couleur = get_couleur(taille)
         domaine = get_text(actor, "Domaine", default="SANTÉ")
 
-        sous_thematiques_brut = get_text(actor, "Subthema", "Sous-thématiques", "Sous-thematiques", "Sous-thématique")
-        colonne_autre = get_text(actor, "Autre")
-        sous_thematiques = colonne_autre if (not sous_thematiques_brut or sous_thematiques_brut.lower() == "autre") and colonne_autre else (sous_thematiques_brut or "Autre")
+        sous_thematiques_liste = get_liste_valeurs(actor, "Subthema", "Sous-thématiques", "Sous-thematiques", "Sous-thématique")
+        texte_sous_thematiques = get_text(actor, "Sous-thématiques ", "Sous-thématiques", "Sous-thematiques")
+
+        a_autre = any(v.strip().lower() == "autre" for v in sous_thematiques_liste)
+
+        if a_autre and texte_sous_thematiques:
+            # Si "Autre" est coché seul, on affiche directement le texte de Sous-thématiques ;
+            # s'il y a d'autres cases cochées en plus, on remplace "Autre" par ce texte.
+            valeurs_finales = [v for v in sous_thematiques_liste if v.strip().lower() != "autre"]
+            valeurs_finales.append(texte_sous_thematiques)
+            sous_thematiques = ", ".join(valeurs_finales)
+        else:
+            sous_thematiques = ", ".join(sous_thematiques_liste) or texte_sous_thematiques or "Autre"
 
         icone_sous_thematiques = get_text(actor, "Icône", "Icone", default="🏷️")
         chapeau = get_text(actor, "Accroche")
