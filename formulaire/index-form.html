@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cartographie des filières d'Amiens Métropole – innov'a</title>
+  <title>Cartographie des filières des Hauts-de-France – innov'a</title>
   <style>
     :root {
       --navy: #2b3a82;
+      --navy-dark: #1e295e;
       --yellow: #ffc700;
-      --bg-page: #f1f5f9;
+      --yellow-hover: #f5be00;
+      --bg-page: #eef2f7;
       --bg-card: #ffffff;
       --bg-subtle: #f8fafc;
       --border: #cbd5e1;
@@ -22,10 +24,10 @@
 
     body {
       margin: 0;
-      padding: 32px 16px;
+      padding: 32px 16px 48px;
       font-family: Helvetica, Arial, sans-serif;
       color: var(--text);
-      background: var(--bg-page);
+      background: linear-gradient(180deg, #e2e8f0 0%, var(--bg-page) 220px, var(--bg-page) 100%);
       line-height: 1.5;
     }
 
@@ -35,9 +37,9 @@
       background: var(--bg-card);
       border: 1px solid #e2e8f0;
       border-top: 6px solid var(--navy);
-      border-radius: 10px;
+      border-radius: 14px;
       padding: 32px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
     }
 
     .form-header {
@@ -48,8 +50,9 @@
 
     h1 {
       margin: 0 0 14px;
-      font-size: 1.55rem;
+      font-size: 1.6rem;
       color: var(--navy);
+      letter-spacing: -0.01em;
     }
 
     .intro p {
@@ -60,74 +63,104 @@
 
     .intro p:last-child {
       margin-bottom: 0;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       color: var(--muted);
     }
 
-    /* Encart / aperçu cartographie */
-    .map-box {
-      margin-bottom: 26px;
-      padding: 14px 16px;
-      background: var(--bg-subtle);
-      border: 1px solid #cbd5e1;
-      border-left: 4px solid var(--navy);
-      border-radius: 8px;
-    }
-
-    .map-box-top {
+    .map-banner {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      background: var(--bg-subtle);
+      border: 1px solid #dbe4ee;
+      border-left: 4px solid var(--navy);
+      border-radius: 10px;
     }
 
-    .map-box-title {
-      font-weight: 700;
+    .map-banner-info strong {
+      display: block;
       color: var(--navy);
       font-size: 0.95rem;
     }
 
-    .map-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
+    .map-banner-info span {
+      font-size: 0.84rem;
+      color: var(--muted);
     }
 
-    .btn-secondary {
+    .map-banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-ghost {
       background: #ffffff;
       color: var(--navy);
       border: 1px solid var(--navy);
-      border-radius: 6px;
-      padding: 6px 12px;
-      font-size: 0.85rem;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
+      transition: background-color 0.15s ease, transform 0.15s ease;
     }
 
-    .btn-secondary:hover {
-      background: #eef2ff;
+    .btn-ghost:hover {
+      background: #eff3ff;
+      transform: translateY(-1px);
     }
 
-    .map-embed-wrap {
+    .map-preview-panel {
       display: none;
-      margin-top: 12px;
-      border-radius: 8px;
-      overflow: hidden;
+      margin-bottom: 26px;
       border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
       background: #ffffff;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
     }
 
-    .map-embed-wrap iframe {
+    .map-preview-panel iframe {
       display: block;
       width: 100%;
-      height: 360px;
+      height: 380px;
       border: 0;
     }
 
+    .progress-bar-wrap {
+      height: 5px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 26px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--navy), #4f63c7);
+      transition: width 0.25s ease;
+    }
+
     .field {
-      margin-bottom: 24px;
+      margin-bottom: 22px;
+      padding: 16px 18px;
+      background: var(--bg-subtle);
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .field:focus-within {
+      background: #ffffff;
+      border-color: var(--navy);
+      box-shadow: 0 4px 14px rgba(43, 58, 130, 0.08);
     }
 
     label.field-title,
@@ -136,7 +169,7 @@
       font-weight: 700;
       color: var(--navy);
       margin-bottom: 6px;
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
     .req::after {
@@ -146,9 +179,9 @@
 
     .help {
       display: block;
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       color: var(--muted);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .help a {
@@ -169,11 +202,12 @@
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
       background: #ffffff;
       color: var(--text);
       font-family: inherit;
       font-size: 0.95rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     input:focus,
@@ -194,29 +228,32 @@
       text-align: right;
       font-size: 0.8rem;
       color: var(--muted);
-      margin-top: 4px;
+      margin-top: 5px;
     }
 
     .checks {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
 
     .check-item {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 8px 12px;
-      background: var(--bg-subtle);
-      border: 1px solid #e2e8f0;
-      border-radius: 6px;
+      padding: 9px 12px;
+      background: #ffffff;
+      border: 1px solid #dbe4ee;
+      border-radius: 8px;
       cursor: pointer;
       font-size: 0.94rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
     }
 
     .check-item:hover {
       border-color: var(--navy);
+      background: #f8faff;
+      transform: translateX(2px);
     }
 
     .check-item input[type="checkbox"] {
@@ -227,60 +264,31 @@
       flex-shrink: 0;
     }
 
-    /* Pastilles colorées inspirées de la base */
-    .pill {
-      display: inline-block;
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      border: 1px solid transparent;
-    }
-
-    .pill-sante {
-      background: #e0f2fe;
-      color: #0369a1;
-      border-color: #bae6fd;
-    }
-
-    .pill-energie {
-      background: #dcfce7;
-      color: #15803d;
-      border-color: #bbf7d0;
-    }
-
-    .pill-jaune {
-      background: #fef9c3;
-      color: #854d0e;
-      border-color: #fef08a;
-    }
-
-    .pill-orange {
-      background: #ffedd5;
-      color: #9a3412;
-      border-color: #fed7aa;
-    }
-
-    .pill-neutre {
-      background: #f1f5f9;
-      color: #334155;
-      border-color: #cbd5e1;
+    .sub-conditional-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: #ffffff;
+      border: 1px dashed var(--navy);
+      border-radius: 8px;
     }
 
     .file-drop {
       display: block;
       padding: 16px;
       border: 2px dashed var(--border);
-      border-radius: 8px;
-      background: var(--bg-subtle);
+      border-radius: 10px;
+      background: #ffffff;
       text-align: center;
       cursor: pointer;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--muted);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .file-drop:hover {
       border-color: var(--navy);
+      background: #f8faff;
     }
 
     .file-drop input[type="file"] {
@@ -289,34 +297,36 @@
       font-size: 0.88rem;
     }
 
-    #extra-autre-wrap,
-    #extra-subthema-autre-wrap {
-      display: none;
-      margin-top: 12px;
-      padding: 12px;
-      background: var(--bg-subtle);
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
+    .submit-row {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .submit-btn {
       background: var(--yellow);
-      color: var(--navy);
+      color: var(--navy-dark);
       font-weight: 700;
       border: none;
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 13px 28px;
       font-size: 1rem;
       cursor: pointer;
+      box-shadow: 0 4px 12px rgba(255, 199, 0, 0.35);
+      transition: background-color 0.15s ease, transform 0.15s ease;
     }
 
     .submit-btn:hover {
-      filter: brightness(0.97);
+      background: var(--yellow-hover);
+      transform: translateY(-1px);
     }
 
     .submit-btn:disabled {
       opacity: 0.6;
       cursor: not-allowed;
+      transform: none;
     }
 
     #feedback {
@@ -338,35 +348,40 @@
       </div>
     </div>
 
-    <!-- Aperçu cartographie (repliable pour garder le formulaire léger) -->
-    <div class="map-box">
-      <div class="map-box-top">
-        <span class="map-box-title">Aperçu de la cartographie existante</span>
-        <div class="map-actions">
-          <button type="button" class="btn-secondary" id="toggle-map-btn">Afficher / masquer l'aperçu</button>
-          <a class="btn-secondary" href="https://charlinnova-lab.github.io/innova-carte-innovation/" target="_blank" rel="noopener noreferrer">Ouvrir la carte</a>
-        </div>
+    <div class="map-banner">
+      <div class="map-banner-info">
+        <strong>Aperçu de la cartographie existante</strong>
+        <span>Consultez les fiches déjà publiées sur le territoire.</span>
       </div>
-      <div class="map-embed-wrap" id="map-embed-wrap">
-        <iframe
-          id="map-iframe"
-          data-src="https://charlinnova-lab.github.io/innova-carte-innovation/"
-          title="Aperçu cartographie innovation Amiens Métropole"
-          loading="lazy"
-        ></iframe>
+      <div class="map-banner-actions">
+        <button type="button" class="btn-ghost" id="toggle-preview-btn">Aperçu de la cartographie existante</button>
+        <a class="btn-ghost" href="https://charlinnova-lab.github.io/innova-carte-innovation/" target="_blank" rel="noopener noreferrer">Ouvrir la carte</a>
       </div>
+    </div>
+
+    <div class="map-preview-panel" id="map-preview-panel">
+      <iframe
+        id="map-preview-iframe"
+        data-src="https://charlinnova-lab.github.io/innova-carte-innovation/"
+        title="Aperçu de la cartographie existante"
+        loading="lazy"
+      ></iframe>
+    </div>
+
+    <div class="progress-bar-wrap" aria-hidden="true">
+      <div class="progress-bar-fill" id="progress-fill"></div>
     </div>
 
     <!-- 1. Nom -->
     <div class="field">
       <label class="field-title req" for="Nom">Nom de la structure ou projet d'innovation</label>
-      <input type="text" id="Nom" name="Nom" required />
+      <input type="text" id="Nom" name="Nom" class="track-req" required />
     </div>
 
     <!-- 2. Taille -->
     <div class="field">
       <label class="field-title req" for="Taille">Taille</label>
-      <select id="Taille" name="Taille" required>
+      <select id="Taille" name="Taille" class="track-req" required>
         <option value="">-- Sélectionner --</option>
         <option value="Etablissement de formation">Etablissement de formation</option>
         <option value="Laboratoire ou activité de recherche">Laboratoire ou activité de recherche</option>
@@ -385,14 +400,14 @@
     <!-- 3. Adresse -->
     <div class="field">
       <label class="field-title req" for="Adresse">Adresse postale de votre structure</label>
-      <input type="text" id="Adresse" name="Adresse" placeholder="Ex. 93 rue du Hocquet, 80000 Amiens" required />
+      <input type="text" id="Adresse" name="Adresse" class="track-req" placeholder="Ex. 93 rue du Hocquet, 80000 Amiens" required />
     </div>
 
     <!-- 4. Filières -->
     <div class="field">
       <span class="field-title req">Filières ou domaines d'application</span>
       <div class="checks" id="filieres-list"></div>
-      <div id="extra-autre-wrap">
+      <div class="sub-conditional-box" id="extra-autre-wrap">
         <label class="field-title" for="Autre">Précisez la filière (« Autre »)</label>
         <input type="text" id="Autre" name="Autre" placeholder="Ex. Banque, Silver économie, Cybersécurité..." />
       </div>
@@ -401,9 +416,9 @@
     <!-- 5. Sous-thématiques conditionnelles + champ texte "Autre" lié à Sous-thématiques -->
     <div class="field">
       <span class="field-title req">Sous-thématiques</span>
-      <span class="help">Les catégories communes restent affichées ; celles liées à Santé ou Energie s'ajoutent selon vos choix.</span>
+      <span class="help">Les sous-thématiques communes restent affichées ; celles liées à Santé ou Energie apparaissent selon vos choix.</span>
       <div class="checks" id="subthema-list"></div>
-      <div id="extra-subthema-autre-wrap">
+      <div class="sub-conditional-box" id="extra-subthema-autre-wrap">
         <label class="field-title" for="Sous-thématiques-autre">Précisez votre sous-thématique (« Autre »)</label>
         <span class="help">Renseigné dans la colonne « Sous-thématiques » de la base.</span>
         <input type="text" id="Sous-thématiques-autre" name="Sous-thématiques " placeholder="Ex. mots-clés ou sous-thématique spécifique..." />
@@ -425,7 +440,7 @@
     <div class="field">
       <label class="field-title req" for="Accroche">Résumé en 1 ligne (une phrase d'accroche)</label>
       <span class="help">Limité à 100 caractères, espaces compris</span>
-      <input type="text" id="Accroche" name="Accroche" maxlength="100" required />
+      <input type="text" id="Accroche" name="Accroche" class="track-req" maxlength="100" required />
       <span class="char-count" id="count-Accroche">0 / 100</span>
     </div>
 
@@ -433,7 +448,7 @@
     <div class="field">
       <label class="field-title req" for="Résumé long">Descriptif détaillé de votre activité (en lien avec le territoire amiénois)</label>
       <span class="help">Limité à 580 caractères, espaces compris</span>
-      <textarea id="Résumé long" name="Résumé long" maxlength="580" required></textarea>
+      <textarea id="Résumé long" name="Résumé long" class="track-req" maxlength="580" required></textarea>
       <span class="char-count" id="count-Resume">0 / 580</span>
     </div>
 
@@ -441,7 +456,7 @@
     <div class="field">
       <label class="field-title req" for="Faits">Faits marquants à mettre en avant, en lien avec votre thématique (%, prévalence, nombre...)</label>
       <span class="help">Limité à 90 caractères, espaces compris</span>
-      <input type="text" id="Faits" name="Faits" maxlength="90" required />
+      <input type="text" id="Faits" name="Faits" class="track-req" maxlength="90" required />
       <span class="char-count" id="count-Faits">0 / 90</span>
     </div>
 
@@ -449,21 +464,21 @@
     <div class="field">
       <label class="field-title req" for="Elements_add">Éléments complémentaires : ensemble de compétences, savoir-faire, succès que vous souhaitez valoriser</label>
       <span class="help">Pourra faire l'objet d'un bouton interactif pour afficher des informations complémentaires : liste de services, équipements, partenariats, ...</span>
-      <textarea id="Elements_add" name="Elements_add" required></textarea>
+      <textarea id="Elements_add" name="Elements_add" class="track-req" required></textarea>
     </div>
 
     <!-- 11. Site web -->
     <div class="field">
       <label class="field-title req" for="Website">Votre site web ou page à référencer sur la fiche</label>
       <span class="help">Site web en propre, fiche Plug in Labs, ...</span>
-      <input type="url" id="Website" name="Website" placeholder="https://..." required />
+      <input type="url" id="Website" name="Website" class="track-req" placeholder="https://..." required />
     </div>
 
     <!-- 12. Contact -->
     <div class="field">
       <label class="field-title req" for="Contact">Contacts à indiquer (adresse mail)</label>
       <span class="help">Cette adresse ne sera pas diffusée dans la version publique de la cartographie. Elle sera utilisée uniquement par innov'a afin de faciliter des mises en relation qualifiées avec des partenaires potentiels.</span>
-      <input type="email" id="Contact" name="Contact" required />
+      <input type="email" id="Contact" name="Contact" class="track-req" required />
     </div>
 
     <!-- 13. Logo -->
@@ -472,7 +487,7 @@
       <span class="help">En format *.png</span>
       <div class="file-drop">
         Déposer le fichier ici ou cliquer pour le parcourir
-        <input type="file" id="Logo" name="Logo" accept=".png,image/png" required />
+        <input type="file" id="Logo" name="Logo" class="track-req" accept=".png,image/png" required />
       </div>
     </div>
 
@@ -487,7 +502,7 @@
       </div>
       <div class="file-drop">
         Déposer le fichier ici ou cliquer pour le parcourir
-        <input type="file" id="Main_illustration" name="Main illustration" accept="image/*" required />
+        <input type="file" id="Main_illustration" name="Main illustration" class="track-req" accept="image/*" required />
       </div>
     </div>
 
@@ -506,7 +521,9 @@
       </div>
     </div>
 
-    <button type="submit" class="submit-btn" id="submit-btn">Envoyer</button>
+    <div class="submit-row">
+      <button type="submit" class="submit-btn" id="submit-btn">Envoyer</button>
+    </div>
     <div id="feedback" role="status"></div>
   </form>
 
@@ -565,54 +582,48 @@
       "Non applicable"
     ];
 
-    // Style de pastille par libellé
-    const PILL_CLASS = {
-      "Santé": "pill-sante",
-      "Biologie Humaine": "pill-sante",
-      "OneHealth": "pill-sante",
-      "MedTech (robotique, DM, imagerie, ...)": "pill-sante",
-      "Santé Numérique (e-Santé, IoT, capteurs, )": "pill-sante",
-      "Biotech": "pill-sante",
-      "Drug Discovery": "pill-sante",
-
-      "Energie": "pill-energie",
-      "Réseaux et distribution d'énergie": "pill-energie",
-      "Énergies renouvelables et technologies associées": "pill-energie",
-      "Stockage d'énergie": "pill-energie",
-      "Conversion de l'énergie": "pill-energie",
-      "Efficacité énergétique et décarbonation": "pill-energie",
-      "Numérique et pilotage énergétique": "pill-energie",
-      "Environnement et valorisation énergétique": "pill-energie",
-
-      "Industries Culturelles et Créatives": "pill-jaune",
-      "Prévention": "pill-jaune",
-
-      "Agroalimentaire": "pill-orange",
-      "Nutrition": "pill-orange",
-      "Environnement": "pill-orange"
-    };
-
     const filieresList = document.getElementById("filieres-list");
     const subthemaList = document.getElementById("subthema-list");
     const trlList = document.getElementById("trl-list");
     const extraAutreWrap = document.getElementById("extra-autre-wrap");
     const extraSubthemaAutreWrap = document.getElementById("extra-subthema-autre-wrap");
-    const toggleMapBtn = document.getElementById("toggle-map-btn");
-    const mapEmbedWrap = document.getElementById("map-embed-wrap");
-    const mapIframe = document.getElementById("map-iframe");
+    const togglePreviewBtn = document.getElementById("toggle-preview-btn");
+    const mapPreviewPanel = document.getElementById("map-preview-panel");
+    const mapPreviewIframe = document.getElementById("map-preview-iframe");
+    const progressFill = document.getElementById("progress-fill");
     const form = document.getElementById("carto-form");
     const submitBtn = document.getElementById("submit-btn");
     const feedback = document.getElementById("feedback");
 
-    toggleMapBtn.addEventListener("click", () => {
-      const isOpen = mapEmbedWrap.style.display === "block";
-      if (!isOpen && !mapIframe.src) {
-        mapIframe.src = mapIframe.dataset.src;
+    togglePreviewBtn.addEventListener("click", () => {
+      const isOpen = mapPreviewPanel.style.display === "block";
+      if (!isOpen && !mapPreviewIframe.src) {
+        mapPreviewIframe.src = mapPreviewIframe.dataset.src;
       }
-      mapEmbedWrap.style.display = isOpen ? "none" : "block";
+      mapPreviewPanel.style.display = isOpen ? "none" : "block";
     });
 
-    function renderCheckboxList(container, items, name, onChangeFn = null, preserved = new Set(), colored = false) {
+    function getCheckedValues(name) {
+      return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map((el) => el.value);
+    }
+
+    function updateProgress() {
+      const inputs = Array.from(document.querySelectorAll(".track-req"));
+      let completed = inputs.filter((el) => {
+        if (el.type === "file") return el.files && el.files.length > 0;
+        return String(el.value || "").trim().length > 0;
+      }).length;
+
+      let totalSteps = inputs.length + 3;
+      if (getCheckedValues("filieres").length > 0) completed += 1;
+      if (getCheckedValues("subthema").length > 0) completed += 1;
+      if (getCheckedValues("trl").length > 0) completed += 1;
+
+      const pct = Math.min(100, Math.round((completed / totalSteps) * 100));
+      progressFill.style.width = `${pct}%`;
+    }
+
+    function renderCheckboxList(container, items, name, onChangeFn = null, preserved = new Set()) {
       container.innerHTML = "";
       items.forEach((item, i) => {
         const id = `${name}_${i}`;
@@ -626,21 +637,17 @@
         cb.name = name;
         cb.value = item;
         if (preserved.has(item)) cb.checked = true;
-        if (onChangeFn) cb.addEventListener("change", onChangeFn);
+        cb.addEventListener("change", () => {
+          if (onChangeFn) onChangeFn();
+          updateProgress();
+        });
 
         const txt = document.createElement("span");
         txt.textContent = item;
-        if (colored) {
-          txt.className = `pill ${PILL_CLASS[item] || "pill-neutre"}`;
-        }
 
         label.append(cb, txt);
         container.appendChild(label);
       });
-    }
-
-    function getCheckedValues(name) {
-      return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map((el) => el.value);
     }
 
     function computeVisibleSubthemes(selectedFilieres) {
@@ -663,8 +670,7 @@
         computeVisibleSubthemes(selectedFilieres),
         "subthema",
         onSubthemaChange,
-        currentSubthema,
-        true
+        currentSubthema
       );
       extraAutreWrap.style.display = selectedFilieres.includes("Autre") ? "block" : "none";
       onSubthemaChange();
@@ -730,8 +736,6 @@
           fileToPayload(secondImgInput)
         ]);
 
-        const sousThematiquesAutre = document.getElementById("Sous-thématiques-autre").value.trim() || null;
-
         const payload = {
           table: TABLE,
           mode: MODE,
@@ -742,7 +746,7 @@
             "Filières": filieres,
             "Autre": document.getElementById("Autre").value.trim() || null,
             "Subthema": subthema,
-            "Sous-thématiques ": sousThematiquesAutre,
+            "Sous-thématiques ": document.getElementById("Sous-thématiques-autre").value.trim() || null,
             "TRL_scale": trl,
             "Accroche": accroche,
             "Résumé long": resume,
@@ -770,6 +774,7 @@
         feedback.textContent = "Merci ! Votre fiche a bien été transmise à innov'a.";
         form.reset();
         onFiliereChange();
+        updateProgress();
         document.getElementById("count-Accroche").textContent = "0 / 100";
         document.getElementById("count-Resume").textContent = "0 / 580";
         document.getElementById("count-Faits").textContent = "0 / 90";
@@ -782,12 +787,18 @@
       }
     });
 
-    renderCheckboxList(filieresList, FILIERES, "filieres", onFiliereChange, new Set(), true);
-    renderCheckboxList(subthemaList, SOUS_THEMES_COMMUNS, "subthema", onSubthemaChange, new Set(), true);
+    document.querySelectorAll(".track-req").forEach((el) => {
+      el.addEventListener("input", updateProgress);
+      el.addEventListener("change", updateProgress);
+    });
+
+    renderCheckboxList(filieresList, FILIERES, "filieres", onFiliereChange);
+    renderCheckboxList(subthemaList, SOUS_THEMES_COMMUNS, "subthema", onSubthemaChange);
     renderCheckboxList(trlList, TRL_OPTIONS, "trl");
     bindCharCounter("Accroche", "count-Accroche", 100);
     bindCharCounter("Résumé long", "count-Resume", 580);
     bindCharCounter("Faits", "count-Faits", 90);
+    updateProgress();
   </script>
 </body>
 </html>
